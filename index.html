@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI For All - Interactive Learning Buddy</title>
+    <link rel="stylesheet" href="styles.css?v=13&t=1729035300">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Onboarding Modal -->
+    <div id="onboarding-modal" class="modal">
+        <div class="modal-content">
+            <h2>Welcome to AI For All! 🤖</h2>
+            <p>Your interactive learning buddy for AI concepts</p>
+            <div class="input-group">
+                <label for="user-name">What should I call you?</label>
+                <input type="text" id="user-name" placeholder="Enter your name">
+            </div>
+            <button id="start-learning" class="primary-btn">Start Learning</button>
+        </div>
+    </div>
+
+    <!-- Left Sidebar with Categories -->
+    <div id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h2><i class="fas fa-graduation-cap"></i> AI Learning Hub</h2>
+            <button id="sidebar-close" class="sidebar-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="sidebar-content">
+            <!-- Category Navigation -->
+            <div class="category-nav">
+                <button class="category-btn active" data-category="leaderboard">
+                    <i class="fas fa-trophy"></i>
+                    <span>Leadership Board</span>
+                </button>
+                <button class="category-btn" data-category="clubs">
+                    <i class="fas fa-users"></i>
+                    <span>Clubs & Groups</span>
+                </button>
+                <button class="category-btn" data-category="projects">
+                    <i class="fas fa-code-branch"></i>
+                    <span>Collaborative Projects</span>
+                </button>
+                <button class="category-btn" data-category="events">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Events & Meetups</span>
+                </button>
+                <button class="category-btn" data-category="certificates">
+                    <i class="fas fa-certificate"></i>
+                    <span>Certificates & Rewards</span>
+                </button>
+            </div>
+
+            <!-- Category Content -->
+            <!-- Leaderboard Section -->
+            <div id="leaderboard-content" class="category-content active">
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-trophy"></i> Top Learners</h3>
+                    <p class="section-description">Top 3 get real rewards: AI workshops, tool discounts, and course coupons!</p>
+                    <div id="leaderboard-list"></div>
+                </div>
+            </div>
+
+            <!-- Clubs Section -->
+            <div id="clubs-content" class="category-content">
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-users"></i> AI Communities</h3>
+                    <p class="section-description">Join clubs focused on Indian AI applications and connect with like-minded learners.</p>
+                    <div id="clubs-list"></div>
+                </div>
+            </div>
+
+            <!-- Projects Section -->
+            <div id="projects-content" class="category-content">
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-code-branch"></i> Real Projects</h3>
+                    <p class="section-description">Apply to work on practical AI projects solving Indian challenges.</p>
+                    <div id="projects-list"></div>
+                </div>
+            </div>
+
+            <!-- Events Section -->
+            <div id="events-content" class="category-content">
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-calendar-alt"></i> Live Events</h3>
+                    <p class="section-description">Join hackathons, workshops, and coffee meetups across India.</p>
+                    <div class="location-filter">
+                        <input type="text" id="location-input" placeholder="Filter by city (Bangalore, Mumbai...)">
+                        <button id="find-events-btn" class="filter-btn">Find Events</button>
+                    </div>
+                    <div id="events-list"></div>
+                </div>
+            </div>
+
+            <!-- Certificates Section -->
+            <div id="certificates-content" class="category-content">
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-certificate"></i> Your Achievements</h3>
+                    <p class="section-description">Earn certificates by completing challenges and contributing to the community.</p>
+                    <div id="certificates-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Sidebar Overlay -->
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <button id="sidebar-toggle" class="sidebar-toggle" title="Open Social Features">
+                    <i class="fas fa-bars"></i>
+                    <span>Social</span>
+                </button>
+                <div class="logo">
+                    <i class="fas fa-robot"></i>
+                    <span>AI For All</span>
+                </div>
+            </div>
+            <div class="user-info">
+                <div class="quick-stats">
+                    <div class="stat-mini">
+                        <i class="fas fa-coins"></i>
+                        <span id="header-points">0</span>
+                    </div>
+                    <div class="stat-mini">
+                        <i class="fas fa-gem"></i>
+                        <span id="header-tokens">0</span>
+                    </div>
+                </div>
+                <span id="user-greeting">Hello, Learner!</span>
+                <div class="progress-container">
+                    <div class="progress-wrapper">
+                        <div class="progress-track">
+                            <div id="user-progress-bar" class="progress-bar"></div>
+                        </div>
+                        <span id="user-progress-text" class="progress-text">0% Weekly Progress</span>
+                    </div>
+                </div>
+                <div class="streak-info">
+                    <i class="fas fa-fire"></i>
+                    <span id="streak-count">0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Left Panel - Core Learning Experience -->
+            <section class="left-panel">
+                <!-- Preview Questions -->
+                <div class="preview-questions card">
+                    <h3><i class="fas fa-lightbulb"></i> Explore These Topics</h3>
+                    <div class="question-chips" id="preview-questions"></div>
+                </div>
+
+                <!-- Question Input -->
+                <div class="question-input card">
+                    <div class="input-container">
+                        <input type="text" id="question-input" placeholder="Ask me anything about AI...">
+                        <button id="voice-btn" class="voice-btn" title="Voice Input">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                        <button id="ask-btn" class="ask-btn">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- AI Response Area -->
+                <div class="ai-response card" id="ai-response" style="display: none;">
+                    <div class="response-header">
+                        <i class="fas fa-robot"></i>
+                        <span>AI Learning Buddy</span>
+                    </div>
+                    <div class="response-content" id="response-content"></div>
+                    
+                    <!-- Follow-up Questions -->
+                    <div class="followup-questions" id="followup-questions" style="display: none;">
+                        <h4><i class="fas fa-arrow-right"></i> Continue Learning</h4>
+                        <div class="followup-chips" id="followup-chips"></div>
+                    </div>
+                    
+                    <div class="mini-exercise" id="mini-exercise" style="display: none;">
+                        <h4><i class="fas fa-dumbbell"></i> Practice Exercise</h4>
+                        <div id="exercise-content"></div>
+                        <button id="complete-exercise" class="secondary-btn">Complete Exercise (+15 pts)</button>
+                    </div>
+                </div>
+
+                <!-- Applied Learning Section -->
+                <div class="applied-learning card">
+                    <h3><i class="fas fa-code"></i> Applied Learning Submission</h3>
+                    <p>Submit your work for detailed AI analysis and personalized feedback!</p>
+                    
+                    <!-- Context-Aware Submission Hint -->
+                    <div id="submission-hint" class="submission-hint">
+                        <div class="context-hint">
+                            <h4>🎯 Context-Aware Submission</h4>
+                            <p><strong>Current Topic:</strong> <span class="topic-placeholder">Ask a question first to get personalized suggestions!</span></p>
+                            <p><strong>Your Level:</strong> <span class="level-placeholder">Beginner</span></p>
+                            <div class="getting-started-tip">
+                                <i class="fas fa-info-circle"></i>
+                                <span>Start by asking an AI question above, then submit related work for context-aware analysis!</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="submission-type">
+                        <label>What are you submitting?</label>
+                        <select id="submission-type">
+                            <option value="code">Code Implementation</option>
+                            <option value="algorithm">Algorithm Design</option>
+                            <option value="diagram">System Diagram</option>
+                            <option value="analysis">Data Analysis</option>
+                            <option value="research">Research Summary</option>
+                            <option value="project">Complete Project</option>
+                        </select>
+                    </div>
+                    
+                    <div class="difficulty-level">
+                        <label>Difficulty Level:</label>
+                        <select id="difficulty-level">
+                            <option value="beginner">Beginner (Basic concepts)</option>
+                            <option value="intermediate">Intermediate (Applied knowledge)</option>
+                            <option value="advanced">Advanced (Complex implementation)</option>
+                        </select>
+                    </div>
+
+                    <textarea id="submission-content" placeholder="Submit your work here... Be detailed about your approach, challenges, and what you learned!"></textarea>
+                    
+                    <div class="submission-actions">
+                        <button id="submit-work" class="primary-btn">
+                            <i class="fas fa-brain"></i> Get AI Analysis
+                        </button>
+                        <button id="save-draft" class="secondary-btn">
+                            <i class="fas fa-save"></i> Save Draft
+                        </button>
+                    </div>
+
+                    <div id="submission-feedback" class="feedback-section" style="display: none;"></div>
+                </div>
+            </section>
+
+            <!-- Right Panel - Quick Dashboard and Notebook -->
+            <section class="right-panel">
+                <!-- Mini Dashboard -->
+                <div class="dashboard card">
+                    <h3><i class="fas fa-chart-line"></i> Your Progress</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value" id="total-points">0</div>
+                            <div class="stat-label">Points</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="total-tokens">0</div>
+                            <div class="stat-label">Tokens</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="questions-asked">0</div>
+                            <div class="stat-label">Questions</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="submissions-made">0</div>
+                            <div class="stat-label">Submissions</div>
+                        </div>
+                    </div>
+                    
+                    <div class="recent-badges" id="recent-badges">
+                        <h4>Recent Achievements</h4>
+                        <div class="badges-mini" id="badges-mini">
+                            <div class="badge-placeholder">Start learning to earn badges!</div>
+                        </div>
+                    </div>
+                    
+                    <button id="view-full-stats" class="view-more-btn">
+                        <i class="fas fa-external-link-alt"></i> View Full Dashboard
+                    </button>
+                </div>
+
+                <!-- Learning Notebook -->
+                <div class="notebook card">
+                    <div class="notebook-header">
+                        <h3><i class="fas fa-book-open"></i> Recent Learning</h3>
+                        <div class="notebook-actions">
+                            <button id="export-pdf" class="icon-btn" title="Export to PDF">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="notebook-content" id="notebook-content">
+                        <div class="notebook-placeholder">
+                            Your Q&A history will appear here...
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay" style="display: none;">
+        <div class="loading-spinner">
+            <i class="fas fa-robot fa-spin"></i>
+            <p>AI is thinking...</p>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Create Club Modal -->
+    <div id="create-club-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h2>Create New Club</h2>
+            <form id="create-club-form">
+                <div class="input-group">
+                    <label>Club Name</label>
+                    <input type="text" id="club-name" required>
+                </div>
+                <div class="input-group">
+                    <label>Description</label>
+                    <textarea id="club-description" rows="3" required></textarea>
+                </div>
+                <div class="input-group">
+                    <label>Focus Area</label>
+                    <select id="club-focus" required>
+                        <option value="">Select focus area...</option>
+                        <option value="machine-learning">Machine Learning</option>
+                        <option value="deep-learning">Deep Learning</option>
+                        <option value="nlp">Natural Language Processing</option>
+                        <option value="computer-vision">Computer Vision</option>
+                        <option value="robotics">Robotics & AI</option>
+                        <option value="ethics">AI Ethics</option>
+                        <option value="general">General AI</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="secondary-btn" onclick="closeModal('create-club-modal')">Cancel</button>
+                    <button type="submit" class="primary-btn">Create Club</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Create Project Modal -->
+    <div id="create-project-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h2>Host New Project</h2>
+            <form id="create-project-form">
+                <div class="input-group">
+                    <label>Project Title</label>
+                    <input type="text" id="project-title" required>
+                </div>
+                <div class="input-group">
+                    <label>Description</label>
+                    <textarea id="project-description" rows="4" required></textarea>
+                </div>
+                <div class="input-group">
+                    <label>Required Skills</label>
+                    <input type="text" id="project-skills" placeholder="e.g., Python, TensorFlow, Data Analysis" required>
+                </div>
+                <div class="input-group">
+                    <label>Team Size Needed</label>
+                    <select id="project-team-size" required>
+                        <option value="2">2 members</option>
+                        <option value="3">3 members</option>
+                        <option value="4">4 members</option>
+                        <option value="5">5+ members</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="secondary-btn" onclick="closeModal('create-project-modal')">Cancel</button>
+                    <button type="submit" class="primary-btn">Host Project</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Create Event Modal -->
+    <div id="create-event-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h2>Host Meetup/Event</h2>
+            <form id="create-event-form">
+                <div class="input-group">
+                    <label>Event Title</label>
+                    <input type="text" id="event-title" required>
+                </div>
+                <div class="input-group">
+                    <label>Event Type</label>
+                    <select id="event-type" required>
+                        <option value="">Select type...</option>
+                        <option value="coffee-meetup">Coffee Meetup</option>
+                        <option value="tech-talk">Tech Talk</option>
+                        <option value="workshop">Workshop</option>
+                        <option value="hackathon">Mini Hackathon</option>
+                        <option value="study-group">Study Group</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Location</label>
+                    <input type="text" id="event-location" placeholder="e.g., Cafe Coffee Day, Koramangala" required>
+                </div>
+                <div class="input-group">
+                    <label>Date & Time</label>
+                    <input type="datetime-local" id="event-datetime" required>
+                </div>
+                <div class="input-group">
+                    <label>Description</label>
+                    <textarea id="event-description" rows="3" required></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="secondary-btn" onclick="closeModal('create-event-modal')">Cancel</button>
+                    <button type="submit" class="primary-btn">Host Event</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Loading Indicator -->
+    <div id="loading-indicator" class="loading-indicator" style="display: none;">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Processing your request...</div>
+    </div>
+
+    <!-- Core Dependencies -->
+    <script src="demo-data.js?v=13&t=1729035300"></script>
+    <script src="openai-integration.js?v=13&t=1729035300"></script>
+    <script src="utils.js?v=13&t=1729035300"></script>
+    
+    <!-- Modular Architecture -->
+    <script src="gamification.js?v=13&t=1729035300"></script>
+    <script src="ui-manager.js?v=13&t=1729035300"></script>
+    <script src="social-features.js?v=13&t=1729035300"></script>
+    <script src="router.js?v=13&t=1729035300"></script>
+    <script src="core.js?v=13&t=1729035300"></script>
+</body>
+</html>
